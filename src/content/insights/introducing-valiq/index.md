@@ -62,7 +62,6 @@ Submissions are confidential, so we built Valiq to keep them that way.
 
 - **Your own Valiq address.** Each company signs in at its own address, such as yourcompany.pilot.valiq.rauzr.ai, and its accounts only work there.
 - **Separated from other companies.** Every dossier, finding and report is stored apart for each company, and that separation is checked on every request.
-- **Rauzr staff do not browse your submissions.** Our admin console shows how many people use Valiq and how often. It has no way to open your files, findings or reports.
 - **Audit trail and e-signatures.** Every upload, fix, accepted warning and sign-off is recorded in a tamper-evident audit trail, and signatures need the signer's password.
 
 Your RA Admin can also make agency warnings stricter or quieter for your team. Rules the agency rejects on cannot be switched off. Reports and finding exports carry your company's name, logo and footer.
