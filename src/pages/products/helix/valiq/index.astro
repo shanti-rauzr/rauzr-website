@@ -1,0 +1,199 @@
+---
+import { u } from "../../../../lib/url";
+import Base from "../../../../layouts/Base.astro";
+import CtaBand from "../../../../components/CtaBand.astro";
+import { siteUrl } from "../../../../data/site";
+
+const valiqUrl = "https://pilot.valiq.rauzr.ai";
+
+const title = "Valiq — eCTD validation for regulatory affairs, on Rauzr Helix | Rauzr";
+const description =
+  "Valiq, an agent on Rauzr Helix, checks an eCTD sequence against the validation criteria the agencies publish, explains every finding in plain words, fixes what it safely can, and gives regulatory affairs a corrected package to sign off. People decide and submit.";
+
+const software = {
+  "@type": "SoftwareApplication",
+  name: "Valiq",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  url: `${siteUrl}/products/helix/valiq/`,
+  isPartOf: { "@type": "SoftwareApplication", name: "Rauzr Helix", url: `${siteUrl}/products/helix/` },
+  provider: { "@type": "Organization", name: "Rauzr Inc", url: siteUrl },
+  description:
+    "eCTD validation on Rauzr Helix. Valiq checks a sequence against the agencies' published validation criteria, explains each finding, fixes what it safely can, and hands the decision to regulatory affairs.",
+};
+
+const steps = [
+  { t: "Upload the sequence.", b: "Zip the sequence folder, or a whole NeeS or non-eCTD dossier, and upload it. Valiq works out the agency, the eCTD version and the dossier type on its own, and can take a batch of ZIPs at once." },
+  { t: "Valiq runs the agency's own checks.", b: "Every rule in the agency's published validation criteria that can be checked outside the agency's systems, using its official schemas, DTDs and stylesheets. Plus file integrity and checksums, PDF quality, the lifecycle against your earlier sequences, and CMC content checks for the dosage form." },
+  { t: "Read every finding in plain words.", b: "Each finding names the file, the rule and why it matters, and says how to fix it. Anything the agency would reject is kept apart from warnings, so you can see what stops the submission." },
+  { t: "Fix and validate again.", b: "Valiq renames files to the agency's naming rules and updates every link and checksum that points to them, removes stray files, and restores standard DTD and stylesheet files. Your original upload is never changed. For anything else, upload your corrected version and see what was resolved, what is still open and what is new." },
+  { t: "Sign it ready for submission.", b: "Accept remaining warnings with a written reason and your e-signature, and mark the sequence ready. Valiq freezes that exact package for download and keeps its backbone, so the next sequence is checked against it." },
+];
+
+const coverage = [
+  ["FDA", "eCTD v3.2.2", "142 of 147", "The other 5 are checked only inside FDA's own systems"],
+  ["FDA", "eCTD v4.0", "147 of 147", ""],
+  ["EMA", "eCTD v3.2.2", "111 of 111", ""],
+  ["EMA", "eCTD v4.0", "72 of 74", "1 is advice only, 1 is checked in part"],
+  ["EMA", "NeeS and VNeeS", "57 of 59", "2 are not applicable"],
+  ["PMDA", "eCTD v4.0", "351 of 362", "The other 11 are checked by PMDA's own systems"],
+  ["PMDA", "eCTD v3.2.2", "46 of 48", "Validator messages; 2 are not applicable"],
+  ["Health Canada", "eCTD", "126 of 135", "The rest are informational or not applicable"],
+  ["Health Canada", "Non-eCTD", "25 of 25", ""],
+  ["CDSCO, ANVISA", "eCTD", "Beta", "Common eCTD checks, until their Module 1 specifications are published"],
+];
+---
+
+<Base title={title} description={description} jsonLd={software}>
+  <section class="page-hero">
+    <div class="container">
+      <p class="crumb"><a href={u("/products/")}>Products</a> <span aria-hidden="true">/</span> <a href={u("/products/helix/")}>Rauzr Helix</a> <span aria-hidden="true">/</span> Valiq</p>
+      <p class="kicker">Valiq · eCTD validation on Rauzr Helix</p>
+      <h1>Catch what the agency would reject, before you submit.</h1>
+      <p class="lead">
+        Valiq checks your eCTD sequence against the validation criteria the agencies publish. It explains every finding in plain words, fixes what it safely can, and gives you a corrected package for your regulatory affairs team to sign off.
+      </p>
+      <div class="hero-actions left">
+        <a class="btn btn-primary" href={valiqUrl}>Open Valiq</a>
+        <a class="btn btn-secondary" href={`${u("/company/")}#demo`} data-demo-open>Request a demo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" style="padding-block: 4.5rem" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head split-head">
+        <div>
+          <p class="kicker">How Valiq works</p>
+          <h2 id="how-title">From the ZIP on your desk to a package you can submit.</h2>
+        </div>
+        <p class="lead">Five steps. Each one is recorded in an audit trail.</p>
+      </div>
+      <div class="roadmap">
+        {
+          steps.map((s, i) => (
+            <article class="road">
+              <p class="road-status">{`Step 0${i + 1}`}</p>
+              <h3>{s.t}</h3>
+              <p>{s.b}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-block: 4.5rem" aria-labelledby="checks-title">
+    <div class="container">
+      <div class="section-head split-head">
+        <div>
+          <p class="kicker">What Valiq checks</p>
+          <h2 id="checks-title">The agencies' own rules, counted openly.</h2>
+        </div>
+        <p class="lead">Each agency publishes the rules its validator applies. Valiq checks them rule by rule, and shows the ones it does not check and why.</p>
+      </div>
+      <div class="matrix-wrap">
+        <table class="matrix">
+          <thead>
+            <tr><th scope="col">Agency</th><th scope="col">Format</th><th scope="col">Rules Valiq checks</th><th scope="col">Note</th></tr>
+          </thead>
+          <tbody>
+            {
+              coverage.map(([a, f, r, n]) => (
+                <tr><th scope="row">{a}</th><td>{f}</td><td>{r}</td><td>{n}</td></tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top: 1rem">On top of the agency rules, Valiq inspects every PDF (version, fonts, bookmarks, links, security), compares each sequence with the ones before it, and checks CMC content for the dosage form.</p>
+    </div>
+  </section>
+
+  <section class="statement" aria-labelledby="statement-title">
+    <div class="container statement-grid">
+      <div class="statement-lead">
+        <p class="kicker">Judgment</p>
+        <h2 id="statement-title">Valiq fixes the mechanics. People decide the rest.</h2>
+        <p>Valiq only changes what it can change without changing meaning. Every other decision stays with your team, and on the record.</p>
+      </div>
+      <ol class="owners">
+        <li>
+          <span class="owner-tag">Rules</span>
+          <div>
+            <h3>Find the issue.</h3>
+            <p>The agency's published criteria, applied rule by rule. Each finding names the rule, the file and the fix.</p>
+          </div>
+        </li>
+        <li>
+          <span class="owner-tag">Valiq</span>
+          <div>
+            <h3>Fixes what is safe.</h3>
+            <p>Names, links, checksums, stray files and standard reference files. It does not rewrite documents, forms or lifecycle decisions.</p>
+          </div>
+        </li>
+        <li>
+          <span class="owner-tag">RA</span>
+          <div>
+            <h3>Decides and submits.</h3>
+            <p>A rejection can only be cleared by fixing the files. A warning can be accepted with a written reason and an e-signature.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="data-title">
+    <div class="container">
+      <div class="section-head split-head">
+        <div>
+          <p class="kicker">Your data</p>
+          <h2 id="data-title">Your dossiers stay yours.</h2>
+        </div>
+        <p class="lead">Submissions are confidential. In Valiq, only your own team can open them.</p>
+      </div>
+      <div class="roadmap">
+        <article class="road">
+          <h3>Your own Valiq address</h3>
+          <p>Each company signs in at its own address, such as yourcompany.pilot.valiq.rauzr.ai. Accounts only work there.</p>
+        </article>
+        <article class="road">
+          <h3>Separated from other companies</h3>
+          <p>Every dossier, finding and report is stored apart for each company, and checked on every request.</p>
+        </article>
+        <article class="road">
+          <h3>Rauzr staff don't browse your submissions</h3>
+          <p>Our admin console shows only how many people use Valiq and how often. It has no way to open your files, findings or reports.</p>
+        </article>
+        <article class="road">
+          <h3>Audit trail and e-signatures</h3>
+          <p>Every upload, fix, accepted warning and sign-off is recorded in a tamper-evident audit trail, with signatures that need the signer's password.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container trust-grid">
+      <div>
+        <p class="kicker">Also in Valiq</p>
+        <h2>Built for the publishing desk.</h2>
+      </div>
+      <div class="prose">
+        <ul>
+          <li><strong>Batch validation.</strong> Upload many sequences at once and follow each one as it is checked.</li>
+          <li><strong>PDF and checksum checks on their own.</strong> Check loose PDFs, or compare MD5 and SHA-256 checksums with a list, without a full dossier.</li>
+          <li><strong>Sequence history.</strong> Sequences you mark ready are kept, so the next one is checked against them without uploading them again.</li>
+          <li><strong>Rules set for your company.</strong> Your RA Admin can make agency warnings stricter or quieter. Rules the agency rejects on can't be switched off.</li>
+          <li><strong>Your company on the report.</strong> Reports and finding exports carry your company name, logo and footer.</li>
+        </ul>
+        <p>
+          Valiq hands your team a validated package and a record of findings and decisions. It does not submit a dossier to FDA, EMA, or any other agency.
+          <a href={u("/insights/introducing-valiq/")}>Read the launch note</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

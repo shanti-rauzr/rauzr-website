@@ -7,7 +7,7 @@ import helix from "../../assets/visuals/helix.png";
 
 const title = "Products — Rauzr";
 const description =
-  "Rauzr products: Rauzr Helix, our agent platform for health and life sciences, with Dossiq for regulatory affairs as its first agent. Dossiq Respond and Regulatory Intelligence are coming soon.";
+  "Rauzr products: Rauzr Helix, our agent platform for health and life sciences, with Dossiq for regulatory affairs as its first agent and Valiq for eCTD validation. Dossiq Respond and Regulatory Intelligence are coming soon.";
 ---
 
 <Base title={title} description={description}>
@@ -42,6 +42,10 @@ const description =
           <ul class="product-tree" aria-label="Rauzr Helix agents">
             <li>
               <a href={u("/products/helix/dossiq/")}><strong>Dossiq</strong> — regulatory affairs</a>
+              <em class="drop-status">Available</em>
+            </li>
+            <li>
+              <a href={u("/products/helix/valiq/")}><strong>Valiq</strong> — eCTD validation</a>
               <em class="drop-status">Available</em>
             </li>
             <li>

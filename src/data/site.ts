@@ -24,6 +24,7 @@ export const nav: NavItem[] = [
       { href: u('/products/'), label: 'All products', note: 'What Rauzr builds, now and next', depth: 0 },
       { href: u('/products/helix/'), label: 'Rauzr Helix', note: 'Agent platform for health and life sciences', depth: 0 },
       { href: u('/products/helix/dossiq/'), label: 'Dossiq', note: 'First Helix agent · regulatory affairs', depth: 1, status: 'Available' },
+      { href: u('/products/helix/valiq/'), label: 'Valiq', note: 'Helix agent · eCTD validation', depth: 1, status: 'Available' },
       { href: u('/products/#dossiq-respond'), label: 'Dossiq Respond', note: 'Coming soon · deficiency responses', depth: 1, status: 'Coming soon' },
       { href: u('/products/#regulatory-intelligence'), label: 'Regulatory Intelligence', note: 'Coming soon · guidance and impact', depth: 1, status: 'Coming soon' },
       { href: u('/products/helix/#roadmap'), label: 'More Helix agents', note: 'Planned · coming later', depth: 1, status: 'Planned' },
@@ -38,4 +39,4 @@ export const sampleCaption =
   'Sample variation in the Dossiq interface. Not a customer result or a performance claim.';
 
 export const disclaimer =
-  'Rauzr builds decision-support software. Rauzr products, including Dossiq, do not submit dossiers to FDA, EMA, or any other agency, and they are not FDA-approved products. People review and decide.';
+  'Rauzr builds decision-support software. Rauzr products, including Dossiq and Valiq, do not submit dossiers to FDA, EMA, or any other agency, and they are not FDA-approved products. People review and decide.';
